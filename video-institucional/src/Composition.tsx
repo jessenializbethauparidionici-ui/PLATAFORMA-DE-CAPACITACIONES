@@ -6,6 +6,7 @@ import { FEATURES } from "./data";
 import { Intro } from "./scenes/Intro";
 import { Objective } from "./scenes/Objective";
 import { FeatureScene } from "./scenes/FeatureScene";
+import { ScreenshotsShowcase } from "./scenes/ScreenshotsShowcase";
 import { Closing } from "./scenes/Closing";
 
 const TRANSITION_FRAMES = 20;
@@ -15,16 +16,22 @@ const TRANSITION_FRAMES = 20;
 const SCENE_DURATIONS = {
   intro: 487,
   objective: 509,
+  screens: 580,
   closing: 738,
 };
+
+// Número de "huecos" de transición en la línea de tiempo: intro→objetivo,
+// objetivo→feature1, entre cada feature, última feature→screens, screens→closing.
+const TRANSITION_COUNT = 3 + FEATURES.length;
 
 // Duración total = suma de escenas - solapes de las transiciones.
 export const TOTAL_DURATION =
   SCENE_DURATIONS.intro +
   SCENE_DURATIONS.objective +
   FEATURES.reduce((sum, f) => sum + f.durationInFrames, 0) +
+  SCENE_DURATIONS.screens +
   SCENE_DURATIONS.closing -
-  TRANSITION_FRAMES * (2 + FEATURES.length);
+  TRANSITION_FRAMES * TRANSITION_COUNT;
 
 const PlataformaVideo: React.FC = () => {
   return (
@@ -57,6 +64,15 @@ const PlataformaVideo: React.FC = () => {
           </TransitionSeries.Sequence>
         </>
       ))}
+
+      <TransitionSeries.Transition
+        presentation={fade()}
+        timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
+      />
+
+      <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.screens}>
+        <ScreenshotsShowcase durationInFrames={SCENE_DURATIONS.screens} />
+      </TransitionSeries.Sequence>
 
       <TransitionSeries.Transition
         presentation={fade()}

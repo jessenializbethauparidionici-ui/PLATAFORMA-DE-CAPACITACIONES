@@ -97,6 +97,12 @@ SCRIPT = {
         "en P D F, Excel, WhatsApp y correo, listos para presentar a "
         "gerencia."
     ),
+    "screens": (
+        "Así se ve la plataforma en el uso diario. Programación de "
+        "cursos, historial de SafeStart, evaluación de estado del "
+        "trabajador, el Programa Anual de Capacitaciones y las alertas "
+        "de vencimiento, todo actualizado en tiempo real."
+    ),
     "closing": (
         "En resumen, esta es una sola plataforma para gestionar personas, "
         "cursos y cumplimiento, con menos riesgo operativo y más "
@@ -208,14 +214,23 @@ def synthesize_scene(scene_id: str, text: str):
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    durations = {}
+
+    # Argumentos opcionales: lista de scene_id a (re)generar. Sin argumentos,
+    # regenera todo el guion.
+    only = set(sys.argv[1:]) or None
+
+    durations_path = OUT_DIR / "durations.json"
+    durations = json.loads(durations_path.read_text()) if durations_path.exists() else {}
+
     for scene_id, text in SCRIPT.items():
+        if only and scene_id not in only:
+            continue
         print(f"-> {scene_id} ({len(text)} chars, {len(chunk_text(text))} chunk(s))")
         duration = synthesize_scene(scene_id, text)
         durations[scene_id] = duration
         print(f"   listo: {duration:.2f}s")
 
-    (OUT_DIR / "durations.json").write_text(json.dumps(durations, indent=2))
+    durations_path.write_text(json.dumps(durations, indent=2))
     print("\nDuraciones (s):")
     for k, v in durations.items():
         print(f"  {k}: {v:.2f}")
