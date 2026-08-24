@@ -15,7 +15,6 @@ export const ProgressDots: React.FC<{ total: number; active: number }> = ({
             height: 10,
             borderRadius: 6,
             backgroundColor: i === active ? COLORS.orange : "rgba(255,255,255,0.18)",
-            transition: "all 0.2s",
           }}
         />
       ))}
