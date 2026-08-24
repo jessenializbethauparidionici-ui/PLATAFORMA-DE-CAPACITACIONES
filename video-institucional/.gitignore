@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Capturas reales de la plataforma con datos de trabajadores (nombres, DNI,
+# celular, correo, fotos) — se mantienen solo locales, nunca en el repo.
+# Ver README.md ("Nota sobre datos reales en las capturas").
+public/screenshots/
+public/audio/screens.mp3
