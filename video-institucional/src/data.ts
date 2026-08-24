@@ -18,8 +18,13 @@ export type Feature = {
   description: string;
   Icon: LucideIcon;
   accent: string;
+  audioFile: string;
+  durationInFrames: number;
 };
 
+// durationInFrames = duración del audio narrado (public/audio/*.mp3, ver
+// scripts/tts.py y public/audio/durations.json) + margen de entrada/salida,
+// redondeado a frames a 30fps.
 export const FEATURES: Feature[] = [
   {
     eyebrow: "Capacidad 1 de 9",
@@ -28,6 +33,8 @@ export const FEATURES: Feature[] = [
       "Visualiza en un solo lugar el estado de cursos y autorizaciones de cada trabajador, con semáforo de vencimientos en tiempo real.",
     Icon: ListChecks,
     accent: COLORS.orange,
+    audioFile: "f1.mp3",
+    durationInFrames: 448,
   },
   {
     eyebrow: "Capacidad 2 de 9",
@@ -36,6 +43,8 @@ export const FEATURES: Feature[] = [
       "La plataforma avisa por correo antes de que un curso o autorización venza, para que ningún plazo se pase por alto.",
     Icon: Mail,
     accent: COLORS.teal,
+    audioFile: "f2.mp3",
+    durationInFrames: 418,
   },
   {
     eyebrow: "Capacidad 3 de 9",
@@ -44,6 +53,8 @@ export const FEATURES: Feature[] = [
       "Seguimiento y aviso oportuno de los Exámenes Médicos Ocupacionales de cada colaborador, antes de que venzan.",
     Icon: Stethoscope,
     accent: COLORS.orange,
+    audioFile: "f3.mp3",
+    durationInFrames: 307,
   },
   {
     eyebrow: "Capacidad 4 de 9",
@@ -52,6 +63,8 @@ export const FEATURES: Feature[] = [
       "Controla el avance real del programa anual frente a lo planificado, módulo por módulo y trabajador por trabajador.",
     Icon: CalendarCheck2,
     accent: COLORS.teal,
+    audioFile: "f4.mp3",
+    durationInFrames: 356,
   },
   {
     eyebrow: "Capacidad 5 de 9",
@@ -60,6 +73,8 @@ export const FEATURES: Feature[] = [
       "Genera y descarga el fotocheck con el estado de cursos y autorizaciones de cada trabajador, listo para imprimir.",
     Icon: IdCard,
     accent: COLORS.orange,
+    audioFile: "f5.mp3",
+    durationInFrames: 322,
   },
   {
     eyebrow: "Capacidad 6 de 9",
@@ -68,6 +83,8 @@ export const FEATURES: Feature[] = [
       "Registra la asistencia y el cumplimiento de las charlas de seguridad de forma ordenada, trazable y siempre disponible.",
     Icon: Megaphone,
     accent: COLORS.teal,
+    audioFile: "f6.mp3",
+    durationInFrames: 353,
   },
   {
     eyebrow: "Capacidad 7 de 9",
@@ -76,6 +93,8 @@ export const FEATURES: Feature[] = [
       "Lleva el registro de las historias de SafeStart y del estado de cada trabajador, con avance visible módulo a módulo.",
     Icon: ShieldCheck,
     accent: COLORS.orange,
+    audioFile: "f7.mp3",
+    durationInFrames: 339,
   },
   {
     eyebrow: "Capacidad 8 de 9",
@@ -84,6 +103,8 @@ export const FEATURES: Feature[] = [
       "Acceso diferenciado para administradores y lectores, preservando la confidencialidad de la información del personal.",
     Icon: KeyRound,
     accent: COLORS.teal,
+    audioFile: "f8.mp3",
+    durationInFrames: 376,
   },
   {
     eyebrow: "Capacidad 9 de 9",
@@ -92,5 +113,7 @@ export const FEATURES: Feature[] = [
       "Genera reportes en PDF, Excel, WhatsApp y correo con un clic — listos para presentar a gerencia.",
     Icon: FileBarChart,
     accent: COLORS.orange,
+    audioFile: "f9.mp3",
+    durationInFrames: 402,
   },
 ];

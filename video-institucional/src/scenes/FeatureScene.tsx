@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { Background } from "../components/Background";
 import { Reveal } from "../components/Reveal";
 import { FeatureIcon } from "../components/FeatureIcon";
@@ -20,6 +20,10 @@ export const FeatureScene: React.FC<{
   return (
     <AbsoluteFill>
       <Background />
+
+      <Sequence from={6} layout="none">
+        <Audio src={staticFile(`audio/${feature.audioFile}`)} />
+      </Sequence>
 
       {/* número gigante fantasma de fondo */}
       <div

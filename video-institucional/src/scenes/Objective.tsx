@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { Boxes, BellRing, Eye } from "lucide-react";
 import { Background } from "../components/Background";
 import { Reveal } from "../components/Reveal";
@@ -16,6 +16,9 @@ export const Objective: React.FC = () => {
   return (
     <AbsoluteFill>
       <Background />
+      <Sequence from={6} layout="none">
+        <Audio src={staticFile("audio/objective.mp3")} />
+      </Sequence>
       <AbsoluteFill
         style={{
           padding: "0 150px",

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { Background } from "../components/Background";
 import { Logo } from "../components/Logo";
 import { Reveal } from "../components/Reveal";
@@ -10,6 +10,9 @@ export const Intro: React.FC = () => {
   return (
     <AbsoluteFill>
       <Background />
+      <Sequence from={6} layout="none">
+        <Audio src={staticFile("audio/intro.mp3")} />
+      </Sequence>
       <AbsoluteFill
         style={{
           padding: "90px 140px",

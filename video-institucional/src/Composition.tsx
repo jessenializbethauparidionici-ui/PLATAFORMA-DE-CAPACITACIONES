@@ -10,18 +10,19 @@ import { Closing } from "./scenes/Closing";
 
 const TRANSITION_FRAMES = 20;
 
+// Duraciones calculadas a partir de la narración (ver public/audio/durations.json
+// y scripts/tts.py): audio + ~0.25s de entrada + ~0.6s de salida, en frames a 30fps.
 const SCENE_DURATIONS = {
-  intro: 240,
-  objective: 210,
-  feature: 330,
-  closing: 400,
+  intro: 487,
+  objective: 509,
+  closing: 738,
 };
 
-// Duración total = suma de escenas - solapes de las transiciones (deben dar 3600f / 120s a 30fps)
+// Duración total = suma de escenas - solapes de las transiciones.
 export const TOTAL_DURATION =
   SCENE_DURATIONS.intro +
   SCENE_DURATIONS.objective +
-  SCENE_DURATIONS.feature * FEATURES.length +
+  FEATURES.reduce((sum, f) => sum + f.durationInFrames, 0) +
   SCENE_DURATIONS.closing -
   TRANSITION_FRAMES * (2 + FEATURES.length);
 
@@ -50,7 +51,7 @@ const PlataformaVideo: React.FC = () => {
           />
           <TransitionSeries.Sequence
             key={feature.title}
-            durationInFrames={SCENE_DURATIONS.feature}
+            durationInFrames={feature.durationInFrames}
           >
             <FeatureScene feature={feature} index={index} total={FEATURES.length} />
           </TransitionSeries.Sequence>
